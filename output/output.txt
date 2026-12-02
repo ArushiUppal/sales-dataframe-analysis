@@ -1,0 +1,322 @@
+
+========== Task 2: load the CSV as a DataFrame ==========
+Raw schema (CSV reader with no type inference: everything is text, so bad values cannot break the load):
+root
+ |-- TransactionID: string (nullable = true)
+ |-- ProductName: string (nullable = true)
+ |-- Category: string (nullable = true)
+ |-- StoreLocation: string (nullable = true)
+ |-- QuantitySold: string (nullable = true)
+ |-- UnitPrice: string (nullable = true)
+ |-- TransactionDate: string (nullable = true)
+
+
+========== Task 3a: schema and structure ==========
+Typed schema used for the analysis:
+root
+ |-- TransactionID: string (nullable = true)
+ |-- ProductName: string (nullable = true)
+ |-- Category: string (nullable = true)
+ |-- StoreLocation: string (nullable = true)
+ |-- QuantitySold: integer (nullable = true)
+ |-- UnitPrice: double (nullable = true)
+ |-- TransactionDate: date (nullable = true)
+
+Rows: 20015   Columns: 7
++-------------+--------------+--------------+-------------+------------+---------+---------------+
+|TransactionID|ProductName   |Category      |StoreLocation|QuantitySold|UnitPrice|TransactionDate|
++-------------+--------------+--------------+-------------+------------+---------+---------------+
+|TXN100001    |Notebook      |Stationery    |Delhi        |17          |60.88    |2025-09-02     |
+|TXN100002    |Headphones    |Electronics   |Delhi        |2           |2618.32  |2025-10-19     |
+|TXN100003    |Vacuum Cleaner|Home & Kitchen|Pune         |2           |8637.92  |2025-03-02     |
+|TXN100004    |Mixer Grinder |Home & Kitchen|Mumbai       |2           |3171.65  |2025-11-10     |
+|TXN100005    |Cooking Oil 1L|Groceries     |Pune         |13          |171.48   |2025-04-27     |
++-------------+--------------+--------------+-------------+------------+---------+---------------+
+only showing top 5 rows
+
+========== Task 3b: missing or invalid values ==========
+missing_TransactionID                    0
+missing_ProductName                     12
+missing_Category                        10
+missing_StoreLocation                    8
+missing_QuantitySold                    15
+missing_UnitPrice                       10
+missing_TransactionDate                  6
+invalid_qty_not_a_number                 8
+invalid_qty_zero_or_negative            10
+invalid_price_not_a_number               5
+invalid_price_zero_or_negative           6
+invalid_date                            10
+duplicate_rows                          15
+
+Rows removed (missing, invalid or duplicate): 115
+Clean rows kept: 19900
+
+========== Task 3c: total sales amount for each transaction (Quantity x Unit Price) ==========
++-------------+--------------+------------+---------+----------+
+|TransactionID|   ProductName|QuantitySold|UnitPrice|TotalSales|
++-------------+--------------+------------+---------+----------+
+|    TXN100001|      Notebook|          17|    60.88|   1034.96|
+|    TXN100002|    Headphones|           2|  2618.32|   5236.64|
+|    TXN100003|Vacuum Cleaner|           2|  8637.92|  17275.84|
+|    TXN100004| Mixer Grinder|           2|  3171.65|    6343.3|
+|    TXN100005|Cooking Oil 1L|          13|   171.48|   2229.24|
+|    TXN100006|  Cookware Set|           2|  2404.74|   4809.48|
+|    TXN100007|      Pen Pack|           2|    116.5|     233.0|
+|    TXN100008|    Smartphone|           3| 22115.99|  66347.97|
+|    TXN100009|  Cookware Set|           6|  2386.27|  14317.62|
+|    TXN100010|    Calculator|           3|   902.84|   2708.52|
++-------------+--------------+------------+---------+----------+
+only showing top 10 rows
+
+========== Task 3d: total revenue by product category ==========
++--------------+------------+------------+
+|Category      |TotalRevenue|Transactions|
++--------------+------------+------------+
+|Electronics   |195781981.32|3912        |
+|Home & Kitchen|61274331.22 |3974        |
+|Clothing      |39542001.10 |3998        |
+|Stationery    |21940919.08 |4061        |
+|Groceries     |13664599.89 |3955        |
++--------------+------------+------------+
+
+
+========== Task 3e: top five best-selling products ==========
++--------------+---------+----------+
+|ProductName   |UnitsSold|Revenue   |
++--------------+---------+----------+
+|Cooking Oil 1L|8777     |1580138.79|
+|Desk Lamp     |8642     |7337150.09|
+|Pen Pack      |8616     |1034470.18|
+|Sugar 1kg     |8415     |404674.02 |
+|T-Shirt       |8308     |5815982.68|
++--------------+---------+----------+
+
+For comparison, top five by revenue (cheap items sell most units; expensive items earn most money):
++--------------+---------+-----------+
+|ProductName   |UnitsSold|Revenue    |
++--------------+---------+-----------+
+|Laptop        |1656     |91211522.36|
+|Tablet        |1534     |42880177.88|
+|Smartphone    |1623     |35713896.07|
+|Vacuum Cleaner|2544     |22902161.63|
+|Smart Watch   |2199     |17601953.74|
++--------------+---------+-----------+
+
+
+========== Task 3f: location-wise revenue ==========
++-------------+------------+------------+
+|StoreLocation|TotalRevenue|Transactions|
++-------------+------------+------------+
+|Mumbai       |50521622.80 |2834        |
+|Pune         |47776804.10 |2813        |
+|Delhi        |47693354.33 |2802        |
+|Chennai      |47565654.15 |2859        |
+|Hyderabad    |46899186.21 |2950        |
+|Kolkata      |46255516.70 |2805        |
+|Bengaluru    |45491694.32 |2837        |
++-------------+------------+------------+
+
+
+========== Task 3g: transactions with total sales above Rs 10,000 ==========
+Transactions above Rs 10,000: 8409 of 19900
++-------------+-----------+-------------+------------+---------+----------+
+|TransactionID|ProductName|StoreLocation|QuantitySold|UnitPrice|TotalSales|
++-------------+-----------+-------------+------------+---------+----------+
+|    TXN108746|     Laptop|        Delhi|           3| 57726.72| 173180.16|
+|    TXN105644|     Laptop|       Mumbai|           3| 57697.56| 173092.68|
+|    TXN116538|     Laptop|         Pune|           3| 57650.41| 172951.23|
+|    TXN106287|     Laptop|       Mumbai|           3| 57617.63| 172852.89|
+|    TXN111516|     Laptop|    Hyderabad|           3| 57585.65| 172756.95|
+|    TXN112930|     Laptop|      Kolkata|           3| 57583.08| 172749.24|
+|    TXN115815|     Laptop|       Mumbai|           3|  57582.3|  172746.9|
+|    TXN113920|     Laptop|      Kolkata|           3|  57551.8|  172655.4|
+|    TXN117961|     Laptop|      Kolkata|           3| 57534.71| 172604.13|
+|    TXN118230|     Laptop|      Kolkata|           3| 57517.24| 172551.72|
++-------------+-----------+-------------+------------+---------+----------+
+only showing top 10 rows
+
+========== Task 4: grouping, aggregation, sorting and filtering ==========
+Monthly revenue:
++-----+-----------+------------+
+|Month|    Revenue|Transactions|
++-----+-----------+------------+
+|    1|29507174.57|        1696|
+|    2|24951961.15|        1497|
+|    3|27190564.87|        1656|
+|    4|27676396.36|        1675|
+|    5|28626096.72|        1738|
+|    6|28569356.63|        1663|
+|    7|27245765.33|        1622|
+|    8|26050883.74|        1630|
+|    9|28864341.85|        1661|
+|   10|28563340.15|        1690|
+|   11|26949825.56|        1675|
+|   12|28008125.68|        1697|
++-----+-----------+------------+
+
+Category and location pairs with an average ticket above Rs 5,000 (a HAVING-style filter), best first:
++--------------+-------------+-----------+---------+
+|      Category|StoreLocation|    Revenue|AvgTicket|
++--------------+-------------+-----------+---------+
+|   Electronics|       Mumbai|30757726.41| 53866.42|
+|   Electronics|        Delhi|28969621.58| 49861.66|
+|   Electronics|         Pune|28635706.71| 50326.37|
+|   Electronics|      Chennai|27939586.30| 49892.12|
+|   Electronics|      Kolkata|27087427.08|  51792.4|
+|   Electronics|    Hyderabad|27046595.26| 47037.56|
+|   Electronics|    Bengaluru|25345317.98| 47552.19|
+|Home & Kitchen|       Mumbai| 9152446.98| 15698.88|
++--------------+-------------+-----------+---------+
+only showing top 8 rows
+The same category revenue query written as SQL gives an identical result:
+Rows that differ between DataFrame API and SQL versions: 0
+
+========== Task 5: RDD versus DataFrame (same job: revenue per category from the raw CSV) ==========
+Approach      Median time (ms, 5 runs)
+RDD                                320
+DataFrame                          521
+Both give the same category revenue: True
+
+========== Task 6: execution plan for the category revenue query (explain) ==========
+Plan for the same query run straight from the CSV (without the cache), in the compact 'formatted' layout.
+Read the numbered tree from the bottom up: scan -> filter -> project -> aggregate (dedupe) -> project ->
+partial aggregate -> Exchange (shuffle) -> final aggregate -> Exchange -> sort.
+(AQE = Adaptive Query Execution; it re-plans using real statistics once a shuffle stage finishes.)
+
+== Physical Plan ==
+AdaptiveSparkPlan (14)
++- Sort (13)
+   +- Exchange (12)
+      +- HashAggregate (11)
+         +- Exchange (10)
+            +- HashAggregate (9)
+               +- SortAggregate (8)
+                  +- Sort (7)
+                     +- Exchange (6)
+                        +- SortAggregate (5)
+                           +- Sort (4)
+                              +- Project (3)
+                                 +- Filter (2)
+                                    +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [7]: [TransactionID#4178, ProductName#4179, Category#4180, StoreLocation#4181, QuantitySold#4182, UnitPrice#4183, TransactionDate#4184]
+Batched: false
+Location: InMemoryFileIndex [file:/root/a2/sales-dataframe-analysis/data/sales_data.csv]
+ReadSchema: struct<TransactionID:string,ProductName:string,Category:string,StoreLocation:string,QuantitySold:string,UnitPrice:string,TransactionDate:string>
+
+(2) Filter
+Input [7]: [TransactionID#4178, ProductName#4179, Category#4180, StoreLocation#4181, QuantitySold#4182, UnitPrice#4183, TransactionDate#4184]
+Condition : ((((((((CASE WHEN (trim(TransactionID#4178, None) = ) THEN false ELSE isnotnull(trim(TransactionID#4178, None)) END AND CASE WHEN (trim(ProductName#4179, None) = ) THEN false ELSE isnotnull(trim(ProductName#4179, None)) END) AND CASE WHEN (trim(Category#4180, None) = ) THEN false ELSE isnotnull(trim(Category#4180, None)) END) AND CASE WHEN (trim(StoreLocation#4181, None) = ) THEN false ELSE isnotnull(trim(StoreLocation#4181, None)) END) AND isnotnull(try_cast(trim(QuantitySold#4182, None) as int))) AND isnotnull(try_cast(trim(UnitPrice#4183, None) as double))) AND isnotnull(cast(gettimestamp(trim(TransactionDate#4184, None), yyyy-MM-dd, TimestampType, try_to_date, Some(Asia/Calcutta), false) as date))) AND (try_cast(trim(QuantitySold#4182, None) as int) > 0)) AND (try_cast(trim(UnitPrice#4183, None) as double) > 0.0))
+
+(3) Project
+Output [4]: [CASE WHEN (trim(TransactionID#4178, None) = ) THEN null ELSE trim(TransactionID#4178, None) END AS TransactionID#4185, CASE WHEN (trim(Category#4180, None) = ) THEN null ELSE trim(Category#4180, None) END AS Category#4187, try_cast(trim(QuantitySold#4182, None) as int) AS QuantitySold#4189, try_cast(trim(UnitPrice#4183, None) as double) AS UnitPrice#4190]
+Input [7]: [TransactionID#4178, ProductName#4179, Category#4180, StoreLocation#4181, QuantitySold#4182, UnitPrice#4183, TransactionDate#4184]
+
+(4) Sort
+Input [4]: [TransactionID#4185, Category#4187, QuantitySold#4189, UnitPrice#4190]
+Arguments: [TransactionID#4185 ASC NULLS FIRST], false, 0
+
+(5) SortAggregate
+Input [4]: [TransactionID#4185, Category#4187, QuantitySold#4189, UnitPrice#4190]
+Keys [1]: [TransactionID#4185]
+Functions [3]: [partial_first(Category#4187, false), partial_first(QuantitySold#4189, false), partial_first(UnitPrice#4190, false)]
+Aggregate Attributes [6]: [first#4222, valueSet#4223, first#4224, valueSet#4225, first#4226, valueSet#4227]
+Results [7]: [TransactionID#4185, first#4228, valueSet#4229, first#4230, valueSet#4231, first#4232, valueSet#4233]
+
+(6) Exchange
+Input [7]: [TransactionID#4185, first#4228, valueSet#4229, first#4230, valueSet#4231, first#4232, valueSet#4233]
+Arguments: hashpartitioning(TransactionID#4185, 8), ENSURE_REQUIREMENTS, [plan_id=2816]
+
+(7) Sort
+Input [7]: [TransactionID#4185, first#4228, valueSet#4229, first#4230, valueSet#4231, first#4232, valueSet#4233]
+Arguments: [TransactionID#4185 ASC NULLS FIRST], false, 0
+
+(8) SortAggregate
+Input [7]: [TransactionID#4185, first#4228, valueSet#4229, first#4230, valueSet#4231, first#4232, valueSet#4233]
+Keys [1]: [TransactionID#4185]
+Functions [3]: [first(Category#4187, false), first(QuantitySold#4189, false), first(UnitPrice#4190, false)]
+Aggregate Attributes [3]: [first(Category#4187)()#4208, first(QuantitySold#4189)()#4212, first(UnitPrice#4190)()#4214]
+Results [2]: [first(Category#4187)()#4208 AS Category#4209, round((cast(first(QuantitySold#4189)()#4212 as double) * first(UnitPrice#4190)()#4214), 2) AS TotalSales#4193]
+
+(9) HashAggregate
+Input [2]: [Category#4209, TotalSales#4193]
+Keys [1]: [Category#4209]
+Functions [2]: [partial_sum(TotalSales#4193), partial_count(1)]
+Aggregate Attributes [2]: [sum#4218, count#4219L]
+Results [3]: [Category#4209, sum#4220, count#4221L]
+
+(10) Exchange
+Input [3]: [Category#4209, sum#4220, count#4221L]
+Arguments: hashpartitioning(Category#4209, 8), ENSURE_REQUIREMENTS, [plan_id=2821]
+
+(11) HashAggregate
+Input [3]: [Category#4209, sum#4220, count#4221L]
+Keys [1]: [Category#4209]
+Functions [2]: [sum(TotalSales#4193), count(1)]
+Aggregate Attributes [2]: [sum(TotalSales#4193)#4205, count(1)#4204L]
+Results [3]: [Category#4209, cast(round(sum(TotalSales#4193)#4205, 2) as decimal(18,2)) AS TotalRevenue#4194, count(1)#4204L AS Transactions#4195L]
+
+(12) Exchange
+Input [3]: [Category#4209, TotalRevenue#4194, Transactions#4195L]
+Arguments: rangepartitioning(TotalRevenue#4194 DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=2824]
+
+(13) Sort
+Input [3]: [Category#4209, TotalRevenue#4194, Transactions#4195L]
+Arguments: [TotalRevenue#4194 DESC NULLS LAST], true, 0
+
+(14) AdaptiveSparkPlan
+Output [3]: [Category#4209, TotalRevenue#4194, Transactions#4195L]
+Arguments: isFinalPlan=false
+
+
+
+========== Task 7a: lazy evaluation ==========
+Jobs run before defining 4 transformations (select, filter, groupBy, orderBy): 77
+Jobs run after defining them:                                                   77   <- nothing executed
++-----------+-----------+
+|ProductName|    Revenue|
++-----------+-----------+
+|     Laptop|91211522.36|
+|     Tablet|42880177.88|
+| Smartphone|35713896.07|
+|Smart Watch|17601953.74|
+| Headphones| 8374431.27|
++-----------+-----------+
+
+Jobs run after calling the action show():                                       80
+
+========== Task 7b: how Spark optimizes a DataFrame query (Catalyst) ==========
+Query as written: select 7 columns -> filter Category -> filter TotalSales -> select 2 columns.
+Compare the four plans below. In the optimized and physical plans the two filters are merged,
+pushed into the file scan (PushedFilters), and only the columns needed are read (ReadSchema).
+
+== Parsed Logical Plan ==
+'Project ['ProductName, 'TotalSales]
++- Filter (TotalSales#4392 > cast(10000 as double))
+   +- Filter (Category#4387 = Electronics)
+      +- Project [TransactionID#4385, ProductName#4386, Category#4387, StoreLocation#4388, QuantitySold#4389, UnitPrice#4390, TotalSales#4392]
+         +- Relation [TransactionID#4385,ProductName#4386,Category#4387,StoreLocation#4388,QuantitySold#4389,UnitPrice#4390,TransactionDate#4391,TotalSales#4392] parquet
+
+== Analyzed Logical Plan ==
+ProductName: string, TotalSales: double
+Project [ProductName#4386, TotalSales#4392]
++- Filter (TotalSales#4392 > cast(10000 as double))
+   +- Filter (Category#4387 = Electronics)
+      +- Project [TransactionID#4385, ProductName#4386, Category#4387, StoreLocation#4388, QuantitySold#4389, UnitPrice#4390, TotalSales#4392]
+         +- Relation [TransactionID#4385,ProductName#4386,Category#4387,StoreLocation#4388,QuantitySold#4389,UnitPrice#4390,TransactionDate#4391,TotalSales#4392] parquet
+
+== Optimized Logical Plan ==
+Project [ProductName#4386, TotalSales#4392]
++- Filter ((isnotnull(Category#4387) AND isnotnull(TotalSales#4392)) AND ((Category#4387 = Electronics) AND (TotalSales#4392 > 10000.0)))
+   +- Relation [TransactionID#4385,ProductName#4386,Category#4387,StoreLocation#4388,QuantitySold#4389,UnitPrice#4390,TransactionDate#4391,TotalSales#4392] parquet
+
+== Physical Plan ==
+*(1) Project [ProductName#4386, TotalSales#4392]
++- *(1) Filter (((isnotnull(Category#4387) AND isnotnull(TotalSales#4392)) AND (Category#4387 = Electronics)) AND (TotalSales#4392 > 10000.0))
+   +- *(1) ColumnarToRow
+      +- FileScan parquet [ProductName#4386,Category#4387,TotalSales#4392] Batched: true, DataFilters: [isnotnull(Category#4387), isnotnull(TotalSales#4392), (Category#4387 = Electronics), (TotalSales..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/root/a2/sales-dataframe-analysis/tmp/clean_sales.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(Category), IsNotNull(TotalSales), EqualTo(Category,Electronics), GreaterThan(TotalSale..., ReadSchema: struct<ProductName:string,Category:string,TotalSales:double>
+
+Rows returned: 3407

@@ -1,0 +1,67 @@
+{
+ "total_rows": 20015,
+ "clean_rows": 19900,
+ "issues": {
+  "total_rows": 20015,
+  "distinct_ids": 20000,
+  "missing_TransactionID": 0,
+  "missing_ProductName": 12,
+  "missing_Category": 10,
+  "missing_StoreLocation": 8,
+  "missing_QuantitySold": 15,
+  "missing_UnitPrice": 10,
+  "missing_TransactionDate": 6,
+  "invalid_qty_not_a_number": 8,
+  "invalid_qty_zero_or_negative": 10,
+  "invalid_price_not_a_number": 5,
+  "invalid_price_zero_or_negative": 6,
+  "invalid_date": 10,
+  "duplicate_rows": 15
+ },
+ "category_revenue": {
+  "Electronics": 195781981.32,
+  "Home & Kitchen": 61274331.22,
+  "Clothing": 39542001.1,
+  "Stationery": 21940919.08,
+  "Groceries": 13664599.89
+ },
+ "top5_units": [
+  [
+   "Cooking Oil 1L",
+   8777
+  ],
+  [
+   "Desk Lamp",
+   8642
+  ],
+  [
+   "Pen Pack",
+   8616
+  ],
+  [
+   "Sugar 1kg",
+   8415
+  ],
+  [
+   "T-Shirt",
+   8308
+  ]
+ ],
+ "location_revenue": {
+  "Mumbai": 50521622.8,
+  "Pune": 47776804.1,
+  "Delhi": 47693354.33,
+  "Chennai": 47565654.15,
+  "Hyderabad": 46899186.21,
+  "Kolkata": 46255516.7,
+  "Bengaluru": 45491694.32
+ },
+ "high_value_count": 8409,
+ "rdd_ms": 320,
+ "df_ms": 521,
+ "rdd_df_match": true,
+ "lazy_jobs": [
+  77,
+  80
+ ]
+}
